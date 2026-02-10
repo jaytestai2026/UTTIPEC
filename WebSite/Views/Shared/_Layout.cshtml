@@ -1,0 +1,362 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+
+    <meta charset="utf-8">
+    <title>DDA - UTTIPEC</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="icon" type="image/x-icon" href="~/img/favicon.png">
+    <meta name="description" content="DDA">
+    <meta name="keywords" content="DDA">
+    <meta name="author" content="DDA">
+    <!--      Web font-->
+    <link href="~/assets/font/poppins/stylesheet.css" rel="stylesheet" />
+
+    <!--      Web icon-->
+    <link href="~/assets/font/icons/mdi-icons.css" rel="stylesheet" />
+
+    <!--      bootstrap-->
+    <link href="~/assets/bootstrap/css/bootstrap.min.css" rel="stylesheet" />
+
+    <!--      carousel-->
+    <link href="~/assets/OwlCarousel/css/owl.carousel.min.css" rel="stylesheet" />
+    <link href="~/assets/OwlCarousel/css/owl.theme.default.min.css" rel="stylesheet" />
+
+    <!--      Custon CSS -->
+    <link href="~/css/style.css" rel="stylesheet" />
+
+    <style>
+        ul.translation-icons {
+            margin: 0px;
+            padding: 0px;
+        }
+
+            ul.translation-icons li.translate {
+                display: inline-block;
+                padding: 5px 10px;
+            }
+
+        .goog-te-gadget-icon {
+            display: none;
+        }
+
+        .goog-te-gadget-simple a {
+            text-decoration: none !important;
+            color:black!important;
+        }
+/* 
+        .goog-te-banner-frame.skiptranslate {
+            display: none !important;
+        }
+
+        #goog-gt-tt {
+            display: none !important;
+        } */
+
+       /*  #google_translate_element {
+            display: none;
+        } */
+    </style>
+    @* <script src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit" type="text/javascript"></script> *@
+
+   @*  <script type="text/javascript">
+        function googleTranslateElementInit() {
+            new google.translate.TranslateElement({
+                pageLanguage: 'en',
+                includedLanguages: 'hi',
+               // layout: google.translate.TranslateElement.InlineLayout.SIMPLE,
+                autoDisplay: false
+            }, 'google_translate_element');
+        }
+    </script> *@
+
+  @*   <script src="https://code.jquery.com/jquery-1.11.3.min.js"></script> *@
+   @*  <script>
+        function translateLanguage() {
+            // var lang = ($('#TranslatorDiv option:selected').attr("id"));
+            // var $frame = $('.goog-te-menu-frame:first');
+            // //if (!$frame.size()) {
+            //   //  alert("Error: Could not find Google translate frame.");
+            // //}
+            // $frame.contents().find('.goog-te-menu2-item span.text:contains(' + lang + ')').get(0).click();
+            // return false;
+
+            var languageSelector = document.getElementById('TranslatorDiv');
+            var selectedLanguage = languageSelector.options[languageSelector.selectedIndex].value;
+
+            var googleTranslateScript = document.querySelector('script[src*="translate.google.com/translate_a/element.js"]');
+            if (googleTranslateScript) {
+                googleTranslateScript.parentNode.removeChild(googleTranslateScript);
+            }
+
+            var newScript = document.createElement('script');
+            newScript.type = 'text/javascript';
+            newScript.src = 'https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit';
+            document.head.appendChild(newScript);
+
+            // Change the page language
+            new google.translate.TranslateElement({ pageLanguage: selectedLanguage, layout: google.translate.TranslateElement.InlineLayout.SIMPLE }, 'google_translate_element');
+
+
+
+
+
+        }
+    </script> *@
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.1.1/jquery.min.js" integrity="sha256-hVVnYaiADRTO2PzUGmuLJr8BLUSjGIZsDYGmIJLv2b8=" crossorigin="anonymous"></script>
+    <script type="text/javascript">
+        function googleTranslateElementInit() {
+            new google.translate.TranslateElement({
+                pageLanguage: 'en',
+                includedLanguages: 'en,hi',
+                defaultLanguage: 'en',
+                multilanguagePage: true,
+                layout: google.translate.TranslateElement.InlineLayout.SIMPLE,
+                autoDisplay: false
+            }, 'google_translate_element');
+        }
+
+        (function () {
+            var googleTranslateScript = document.createElement('script');
+            googleTranslateScript.type = 'text/javascript';
+            googleTranslateScript.async = true;
+            googleTranslateScript.src = '//translate.google.com/translate_a/element.js?cb=googleTranslateElementInit';
+            (document.getElementsByTagName('head')[0] || document.getElementsByTagName('body')[0]).appendChild(googleTranslateScript);
+        })();
+
+        // CLICK DESKTOP OR TAB DEVICE
+        $(document).on("click", "ul.translation-icons li.translate a", function () {
+            var lang = $(this).data('lang');
+            var $frame = $('.goog-te-menu-frame:first');
+            // if (!$frame.length) {
+            //     alert("Error: Could not find Google translate frame.");
+            //     return false;
+            // }
+            $('.goog-te-menu-frame:first').contents().find('.goog-te-menu2-item span.text').each(function () {
+                if ($(this).html() == lang) {
+                    $(this).click();
+                }
+            });
+
+            return false;
+        });
+
+        // CLICK MOBILE DEVICE
+        $(document).on("touchstart", "ul.translation-icons li.translate a", function () {
+            var theLang = jQuery(this).attr('data-lang');
+            jQuery('.goog-te-combo').val(theLang);
+
+            window.location = jQuery(this).attr('href');
+            location.reload();
+        });
+    </script>
+
+</head>
+<body>
+    <header>
+        <div class="top-header">
+            <div class="container-fluid d-flex px-3 py-1">
+                <div id="helplineNumbers" class="d-flex align-items-center">
+                    <div class="me-2 d-flex align-items-center badge bg-primary">
+                        <span class="mdi mdi-face-agent me-1"></span>
+                        Helpline
+                    </div>
+                    <div class="helpline-numbers" id="marqueeContainer">
+                        <p><a id="f_Size" href="#"><strong>NDMC</strong> - 1267, 23348300(Central Control Room) </a></p>
+                        <p><a id="f_Size" href="#"><strong>DDA</strong> - 39898911 </a></p>
+                        <p><a id="f_Size" href="#"><strong>MCD </strong> – 23962797 </a></p>
+                        <p><a id="f_Size" href="#"><strong>Traffic Police</strong> -23010101,1095 </a></p>
+                        <p><a id="f_Size" href="#"><strong>NHAI</strong> -25074100, 25074200 </a></p>
+                        <p><a id="f_Size" href="#"><strong>NDMC</strong> - 1267, 23348300(Central Control Room) </a></p>
+                        <p><a id="f_Size" href="#"><strong>DDA</strong> - 39898911 </a></p>
+                        <p><a id="f_Size" href="#"><strong>MCD </strong> – 23962797 </a></p>
+                        <p><a id="f_Size" href="#"><strong>Traffic Police</strong> -23010101,1095 </a></p>
+                        <p><a id="f_Size" href="#"><strong>NHAI</strong> -25074100, 25074200 </a></p>
+                        <p><a id="f_Size" href="#"><strong>NDMC</strong> - 1267, 23348300(Central Control Room) </a></p>
+                        <p><a id="f_Size" href="#"><strong>DDA</strong> - 39898911 </a></p>
+                        <p><a id="f_Size" href="#"><strong>MCD </strong> – 23962797 </a></p>
+                        <p><a id="f_Size" href="#"><strong>Traffic Police</strong> -23010101,1095 </a></p>
+                        <p><a id="f_Size" href="#"><strong>NHAI</strong> -25074100, 25074200 </a></p>
+                    </div>
+                </div>
+                <ul class="list-unstyled d-flex align-items-center justify-content-end mb-0 ms-auto">
+                    <li>
+                        <a aria-label="Skip to Main Content" asp-controller="Home" asp-action="ScreenReaderAccess"> Screen Reader Access </a>
+                    </li>
+                    <li class="px-4 border-left border-right">
+                        <div class="f-flex" style="cursor:pointer;">
+                            <a id="Decreasefont" aria-label="Decrease font size">A<small>-</small></a>
+                            <a id="Defaultfont" aria-label="Default font size" class="mx-2">A</a>
+                            <a id="Increasefont" aria-label="Increase font size">A<small>+</small></a>
+                        </div>
+                    </li>
+                    <li>
+                      
+ 
+
+                        @* <select id="TranslatorDiv" onchange="translateLanguage();">
+                            <option selected value="en">English</option>
+                            <option value="hi">Hindi</option>
+                        </select> *@
+                    </li>
+                </ul>
+            </div>
+        </div>
+        <nav class="navbar navbar-expand-lg p-0">
+            <div class="container-fluid d-block p-0">
+                <div class="logo-bar d-block p-2 px-3">
+                    <a aria-label="Unified Traffic And Transportation Infrastructure" class="d-flex align-items-center" asp-controller="Home" asp-action="Index1">
+                        <div class="me-2" tabindex="-1">
+                            <img width="70px" class="" src="~/img/ashokLogo.png" alt="ashok Logo" />
+                        </div>
+                        <div class="me-2" tabindex="-1">
+                            <img width="100px" class="" src="~/img/UTTIPECL_Logo.png" alt="UTTIPEC Logo" />
+                        </div>
+                        <div>
+                            <p><h3>Unified Traffic and Transportation Infrastructure</h3><h3><small class="d-block"><b>(Planning & Engineering) Centre (UTTIPEC)</b></small></h3><h4><small class="d-block"><b>प्रशस्त यातायात सशक्त दिल्ली</b></small></h4></p>
+                        </div>
+
+                    </a>
+                    <a href="https://dda.gov.in/" target="_blank" title="DDA">
+                        <div class="ddalogo">
+                            <img class="ddalogoimage" src="~/img/DDAlogo.png" alt="DDA Logo" />
+                            <p><h4><small class="d-block"><b>Delhi Development Authority</b></small></h4></p>
+                        </div>
+
+                    </a>
+                </div>
+                <div class="nav-bar px-3">
+                    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#topNavBar" aria-controls="topNavBar" aria-expanded="false" aria-label="Toggle navigation">
+                        <span class="navbar-toggler-icon"></span>
+                    </button>
+                    <div class="collapse navbar-collapse" id="topNavBar">
+                        <ul class="navbar-nav me-auto mb-2 mb-lg-0" role="menu">
+                            <li class="nav-item" role="menuitems">
+                                <a class="nav-link active" aria-current="page" asp-controller="Home" asp-action="Index1">Home</a>
+                            </li>
+                            <li class="nav-item" role="menuitems">
+                                <a class="nav-link" asp-controller="Home" asp-action="MinutesofGoverningBody">Minutes of Governing Body</a>
+                            </li>
+                            <li class="nav-item" role="menuitems">
+                                <a class="nav-link" asp-controller="ApprovedProject" asp-action="ApprovedProject">Approved Projects</a>
+                            </li>
+                             <li class="nav-item" role="menuitems">
+                                <a class="nav-link" asp-controller="CommunityFeedback" asp-action="Index">Community Feedback</a>
+                            </li> 
+                           @*  <li class="nav-item" role="menuitems">
+                                <a class="nav-link" asp-controller="Newsletter" asp-action="Index"> Newsletter</a>
+                            </li> *@
+                            <li class="nav-item" role="menuitems">
+                                <a class="nav-link" asp-controller="PhotoGallery" asp-action="Index">Photo Gallery</a>
+                            </li>
+                           @*  <li class="nav-item" role="menuitems">
+                                <a class="nav-link" href="">Video</a>
+                            </li> *@
+                            <li class="nav-item" role="menuitems">
+                                <a class="nav-link" asp-controller="ContactUs" asp-action="Index">Contact Us</a>
+                            </li>
+                            <li class="nav-item" role="menuitems">
+                                <a class="nav-link" asp-controller="Sitemap" asp-action="Index">Sitemap</a>
+                            </li>
+                           @*  <li class="nav-item" role="menuitems">
+                                <a class="nav-link" asp-controller="Suggestion" asp-action="Index">Suggestion</a>
+                            </li> *@
+                        </ul>
+                        <div class="ms-auto" role="menuitems">
+                            <div id="google_translate_element" class="float-end">
+                            </div>
+                            @* <form class="search-bar d-flex align-items-center">
+                                <input class="form-comtrol px-2" type="text" placeholder="Search" />
+                                <button type="button" class="btn bg-white btn-search" title="Search"><span class="mdi mdi-magnify"></span></button>
+                            </form> *@
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </nav>
+    </header>
+    <section id="mainContainer" class="main-container">
+       
+        <div class="container-fluid px-3 py-3 d-flex">
+            <div id="leftCol" class="left-side">
+                <div class="card mb-4">
+                    <div class="card-header">
+                        <h6 class="m-0">Important links</h6>
+                    </div>
+                    <!--                    <a href="javascript:;" id="toggelMenu" class="slow"><span class="mdi mdi-chevron-double-left" aria-hidden="true"></span></a>-->
+                    <ul class="menu-class list-unstyled m-0" role="menu">
+                        <li role="menuitem"><a class="slow" title="About UTTIPEC" asp-controller="Home" asp-action="AboutUTTIPEC"><span class="slow mdi mdi-information-outline" aria-hidden="true"></span><span class="menu-text slow">About UTTIPEC</span></a></li>
+                        <li role="menuitem"><a class="slow" title="Minutes of Governing Body" asp-controller="Home" asp-action="MinutesofGoverningBody"><span class="slow mdi mdi-account-badge-outline" aria-hidden="true"></span><span class="menu-text slow">Minutes of Governing Body</span></a></li>
+                        <li role="menuitem"><a class="slow" title="Bicycle Sharing" asp-controller="Home" asp-action="BicycleSharing"><span class="slow mdi mdi-bicycle-basket" aria-hidden="true"></span><span class="menu-text slow">Bicycle Sharing</span></a></li>
+                        <li role="menuitem"><a class="slow" title="Projects Approved by UTTIPEC" asp-controller="ApprovedProject" asp-action="ApprovedProject"><span class="slow mdi mdi-file-chart-check-outline" aria-hidden="true"></span><span class="menu-text slow">Projects Approved by UTTIPEC</span></a></li>
+                        <li role="menuitem"><a class="slow" title="Multi Modal Integration (MMI)" asp-controller="MultiModalIntegration_MMI_" asp-action="Index"><span class="slow mdi mdi-car-multiple" aria-hidden="true"></span><span class="menu-text slow">Multi Modal Integration (MMI)</span></a></li>
+                        <li role="menuitem"><a class="slow" title="Transit Oriented Development, TOD" asp-controller="Transit_Oriented_DevelopmentTOD" asp-action="Index"><span class="slow mdi mdi-bus" aria-hidden="true"></span><span class="menu-text slow">Transit Oriented Development, TOD</span></a></li>
+                        <li role="menuitem"><a class="slow" title="TOD workshop series and launch" asp-controller="TODworkshopseriesandlaunch" asp-action="Index"><span class="slow mdi mdi-wrench-cog-outline" aria-hidden="true"></span><span class="menu-text slow">TOD workshop series and launch</span></a></li>
+                        <li role="menuitem"><a class="slow" title="Standard Typical Crossing Design" asp-controller="StandardTypicalCrossingDesign" asp-action="Index"><span class="slow mdi mdi-alert-rhombus-outline" aria-hidden="true"></span><span class="menu-text slow">Standard Typical Crossing Design</span></a></li>
+                        <li role="menuitem"><a class="slow" title="UTTIPEC Guidelines" asp-controller="UTTIPECGuidelines" asp-action="Index"><span class="slow mdi mdi-book-open-page-variant-outline" aria-hidden="true"></span><span class="menu-text slow">UTTIPEC Guidelines</span></a></li>
+                        <li role="menuitem"><a class="slow" title="List of Empanelled Consultant, UTTIPEC" asp-controller="ListofEmpanelledConsultant" asp-action="Index"><span class="slow mdi mdi-account-group-outline" aria-hidden="true"></span><span class="menu-text slow">List of Empanelled Consultant, UTTIPEC</span></a></li>
+                        <li role="menuitem"><a class="slow" title="UTTIPEC Standard Format / TORs" asp-controller="UTTIPECStandardFormat" asp-action="Index"><span class="slow mdi mdi-clipboard-text-outline" aria-hidden="true"></span><span class="menu-text slow">UTTIPEC Standard Format / TORs</span></a></li>
+                        <li role="menuitem"><a class="slow" title="Walkability" asp-controller="Walkability" asp-action="Index"><span class="slow mdi mdi-ski-cross-country" aria-hidden="true"></span><span class="menu-text slow">Walkability</span></a></li>
+                        <li role="menuitem"><a class="slow" title="Public Notice" asp-controller="PublicNotice" asp-action="Index"><span class="slow mdi mdi-bulletin-board" aria-hidden="true"></span><span class="menu-text slow">Public Notice</span></a></li>
+                    </ul>
+                </div>
+                <div class="card mb-4 hot-links">
+                    <div class="card-header">
+                        <h6 class="m-0">Hot Links</h6>
+                    </div>
+                    <!--                    <a href="javascript:;" id="toggelMenu" class="slow"><span class="mdi mdi-chevron-double-left" aria-hidden="true"></span></a>-->
+                    <ul class="menu-class list-unstyled m-0" role="menu" id="hoteLink">
+                        <li role="menuitem"><a href="~/PDF/Street Design CHECKLIST.pdf" target="_blank" class="slow" title="Street Design Checklist"><span class="slow mdi mdi-file-document-outline" aria-hidden="true"></span><span class="menu-text slow">Street Design Checklist</span><small class="fontsize">[0.07 MB]</small></a></li>
+                        <li role="menuitem"><a href="~/PDF/FOB Considration Checklist.pdf" target="_blank" class="slow" title="FOB Consideration and Design Checklist"><span class="slow mdi mdi-file-document-outline" aria-hidden="true"></span><span class="menu-text slow">FOB Consideration and Design Checklist</span><small class="fontsize">[0.07 MB]</small></a></li>
+                        <li role="menuitem"><a href="~/PDF/Guideline for road making.pdf" target="_blank" class="slow" title="Guideline for Road Marking"><span class="slow mdi mdi-file-document-outline" aria-hidden="true"></span><span class="menu-text slow">Guideline for Road Marking</span><small class="fontsize">[0.07 MB]</small></a></li>
+                        <li role="menuitem"><a href="~/PDF/Street Design Guidelines.pdf" target="_blank" class="slow" title="Street Design Guidelines"><span class="slow mdi mdi-file-document-outline" aria-hidden="true"></span><span class="menu-text slow">Street Design Checklist</span><small class="fontsize">[0.07 MB]</small></a></li>
+                        <li role="menuitem"><a href="~/PDF/FOB Considration Guidline.pdf" target="_blank" class="slow" title="FOB Consideration and Checklist Guidelines"><span class="slow mdi mdi-file-document-outline" aria-hidden="true"></span><span class="menu-text slow">FOB Consideration and Checklist Guidelines</span><small class="fontsize">[0.07 MB]</small></a></li>
+                        <li role="menuitem"><a href="~/PDF/Advertisement for Consultant Job Positions in UTTIPEC (March 2015).pdf" target="_blank" class="slow" title="Advertisement for Consultant Job Positions in UTTIPEC (March 2015)"><span class="slow mdi mdi-file-document-outline" aria-hidden="true"></span><span class="menu-text slow">Advertisement for Consultant Job Positions in UTTIPEC (March 2015)</span><small class="fontsize">[0.41 MB]</small></a></li>
+                        @*<li role="menuitem"><a href="#" class="slow" title="List of Empanelled Consultants / Firms / Agencies of UTTIPEC"><span class="slow mdi mdi-link-variant" aria-hidden="true"></span><span class="menu-text slow">List of Empanelled Consultants / Firms / Agencies of UTTIPEC</span></a></li>*@
+                    </ul>
+                </div>
+                <div class="card mb-2 news-links">
+                    <div class="card-header">
+                        <h6 class="m-0">News Flash</h6>
+                    </div>
+                    <ul class="menu-class list-unstyled m-0" role="menu" id="newsLink">
+                        <li role="menuitem"><a href="#" class="slow" title="No data Found"><span class="slow mdi mdi-chevron-right" aria-hidden="true"></span><span class="menu-text slow">No Data Found</span></a></li>                        
+                    </ul>
+                </div>
+            </div>
+            @RenderBody()
+        </div>
+    </section>
+
+    <footer>
+        <div class="top-footer">
+            <div class="container-fluid d-flex px-3 py-0 align-items-center">
+                <ul class="list-unstyled m-0 d-flex">
+                    <li><a asp-controller="Home" asp-action="PrivacyPolicy">Privacy Policy</a></li>
+                    <li><a asp-controller="PublicNotice" asp-action="Index" class="mx-3">Terms & Conditions</a></li>
+                    <li><a asp-controller="Home" asp-action="Disclaimer">Disclamer</a></li>
+                </ul>
+                <div class="visiter ms-auto">
+                    <p class="m-0">
+                        <strong>Visitor : 2387</strong>
+                    </p>
+                </div>
+            </div>
+        </div>
+        <div class="copy-footer">
+            <div class="px-3 py-2">
+                <p>Copyright@UTTIPEC - India. All Right Reseverd</p>
+            </div>
+        </div>
+
+    </footer>
+    <script src="~/js/jQuery3.7.1.js"></script>
+    <script src="https://unpkg.com/dotlottie/player-component@latest/dist/dotlottie-player.mjs" type="module"></script>
+    <script src="~/assets/bootstrap/js/bootstrap.bundle.min.js"></script>
+    <script src="~/assets/OwlCarousel/js/owl.carousel.min.js"></script>
+    <script src="~/js/custom.js"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+
+
+</body>
+</html>

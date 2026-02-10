@@ -1,0 +1,103 @@
+﻿@{
+    Layout=null;
+
+
+}
+
+<!--      Web font-->
+<link href="~/assets/font/poppins/stylesheet.css" rel="stylesheet" />
+<!--      Web icon-->
+<link href="~/assets/font/icons/mdi-icons.css" rel="stylesheet" />
+<!--      bootstrap-->
+<link href="~/assets/bootstrap/css/bootstrap.min.css" rel="stylesheet" />
+<!--      Custon CSS -->
+<link href="~/css/style.css" rel="stylesheet" />
+<link href="~/css/IndexStyle.css" rel="stylesheet"/>
+ <style>
+        body {
+            position: relative;
+            overflow: hidden;
+            height: 100vh;
+            width: 100%;
+        }
+
+        .pop {
+            position: absolute;
+            z-index: 2;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            width: 550px;
+            height: 550px;
+            margin: auto;
+            display: block;
+        }
+
+        .moving-element {
+            animation: moveLeftToRight 9.5s linear infinite;
+        }
+
+        .moving-element2 {
+            animation: moveRightToLeft 8s linear infinite;
+        }
+
+        keyframes moveLeftToRight {
+            0% {
+                left: -100%;
+            }
+
+            100% {
+                left: 100%;
+            }
+        }
+
+        keyframes moveRightToLeft {
+            0% {
+                right: -100%;
+            }
+
+            100% {
+                right: 100%;
+            }
+        }
+
+    </style>
+
+<div style="margin:0;padding:0;max-width:100%;overflow-x:hidden;">
+    
+    <span class="body-bg"></span>
+    <img src="~/img/a.jpg" width="100%" height="auto" />
+
+    <!--    select language model-->
+    <div class="select-language">
+        <!-- Modal -->
+        <div class="modal fade show d-block" id="language" tabindex="-1" aria-labelledby="Select Language" aria-hidden="true">
+            <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+                <div class="modal-content">
+                    <div class="modal-body text-center p-4">
+                        <img src="~/img/dda.png" alt="DDA Logo" class="mb-4" style="max-width: 150px" />
+                        <h1 class="modal-title fs-4" id="exampleModalLabel" tabindex="0">
+                            <span class="eng-text d-block mb-4">Unified Traffic And Transportation Infrastructure<small class="d-block fs-6">(Planning & Engineering) Centre (UTTIPEC)</small></span>
+                            <span class="hin-text d-block mb-4">एकीकृत यातायात एवं परिवहन आधारिक<small class="d-block fs-6">(योजना एवं अभियांत्रिकी) केंद्र (यूटीपैक)</small></span>
+                        </h1>
+                        <p>Enter Site / वेबसाइट में प्रवेश करें</p>
+                        <a class="btn btn-primary px-4 py-2 mx-2" aria-label="Enter Site with language English" asp-controller="Home" asp-action="Index1">ENGLISH</a>
+                        <a href="#" class="btn btn-secondary px-4 py-2 mx-2 disabled" aria-label="हिन्दी भाषा के साथ साइट पर प्रवेश करें">हिन्दी</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="modal-backdrop fade show"></div>
+
+    <script src="https://unpkg.com/dotlottie/player-component@latest/dist/dotlottie-player.mjs" type="module"></script>
+
+    <dotlottie-player class="moving-element" src="https://lottie.host/fbd95e88-9167-4cf6-82fc-e91987447ea5/Zoq83FdaAB.json" background="transparent" speed="1" style="width: 750px;height: 750px;position: relative;margin-top: -800px;" loop autoplay></dotlottie-player>
+
+    <dotlottie-player class="moving-element2" src="https://lottie.host/42cb2743-af81-4244-8615-3bf1f1416687/tlmRebBBGd.json" background="transparent" speed="1" style="width: 750px;height: 350px;position: relative;margin-top: -300px;" loop autoplay></dotlottie-player>
+    <script src="~/js/jQuery3.7.1.js"></script>
+    <script src="~/assets/bootstrap/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/custom.js"></script>
+</div>
+

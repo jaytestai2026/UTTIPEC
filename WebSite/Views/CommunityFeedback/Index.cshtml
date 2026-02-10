@@ -1,0 +1,75 @@
+﻿<div id="rightCol" class="right-side p-4 minutes-body">
+
+    <div class="mb-5">
+        <h1 class="main-heading mb-4">Projects for Seeking Community Feedback</h1>
+
+        <div class="card p-3 bg-gray-100 overflow-auto" style="max-height: 1050px">
+            <div class="row align-items-center">
+                <div class="col-md-12">
+                    <ul class="list-unstyled m-0">
+
+                        @{
+                            bool hasData = false;
+                        }
+
+                        @if (DateTime.Now <= Convert.ToDateTime("2025-12-13"))
+                        {
+                            hasData = true;
+                            <li>
+                                <a class="mdi mdi-chevron-double-right" target="_blank"
+                                   asp-controller="CommunityFeedback"
+                                   asp-action="SaraiKaleKhan">
+                                    Influence Zone Plan (IZP) for TOD Node “ Nizamuddin/ Sarai Kale Khan (Birsa Munda Chowk) Multi-modal Transit Hub ”
+                                </a>
+                            </li>
+                        }
+
+                        @if (DateTime.Now <= Convert.ToDateTime("2025-12-13"))
+                        {
+                            hasData = true;
+                            <li>
+                                <a class="mdi mdi-chevron-double-right" target="_blank"
+                                   asp-controller="CommunityFeedback"
+                                   asp-action="JangpuraRRTS">
+                                    Influence Zone Plan (IZP) for TOD Node “Jangpura RRTS Station
+                                </a>
+                            </li>
+                        }
+
+                        @if (DateTime.Now <= Convert.ToDateTime("2024-03-16"))
+                        {
+                            hasData = true;
+                            <li>
+                                <a class="mdi mdi-chevron-double-right" target="_blank"
+                                   asp-controller="CommunityFeedback"
+                                   asp-action="MalviyaNagar">
+                                    Project 106. MMI plan of Malviya Nagar Metro Station.
+                                </a>
+                            </li>
+                        }
+
+                        @if (DateTime.Now <= Convert.ToDateTime("2024-04-03"))
+                        {
+                            hasData = true;
+                            <li>
+                                <a class="mdi mdi-chevron-double-right" target="_blank"
+                                   asp-controller="CommunityFeedback"
+                                   asp-action="NajafgarhPhirni">
+                                    Project 107. Feasibility Study for Elevated Corridor in Najafgarh Phirni
+                                </a>
+                            </li>
+                        }
+
+                        @if (!hasData)
+                        {
+                            <li style="text-align:center;color:red">
+                                <h3><strong>No Data Available!</strong></h3>
+                            </li>
+                        }
+
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,47 @@
+﻿body {
+    position: relative;
+    overflow: hidden;
+    height: 100vh;
+    width: 100%;
+}
+
+.pop {
+    position: absolute;
+    z-index: 2;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    width: 550px;
+    height: 550px;
+    margin: auto;
+    display: block;
+}
+
+.moving-element {
+    animation: moveLeftToRight 9.5s linear infinite;
+}
+
+.moving-element2 {
+    animation: moveRightToLeft 8s linear infinite;
+}
+
+@keyframes moveLeftToRight {
+    0% {
+        left: -100%;
+    }
+
+    100% {
+        left: 100%;
+    }
+}
+
+@keyframes moveRightToLeft {
+    0% {
+        right: -100%;
+    }
+
+    100% {
+        right: 100%;
+    }
+}

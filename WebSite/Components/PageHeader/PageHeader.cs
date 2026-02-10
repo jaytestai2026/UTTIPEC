@@ -1,0 +1,20 @@
+﻿using Dto.Component;
+using Microsoft.AspNetCore.Mvc;
+
+namespace WebSite.Components.PageHeader
+{
+    public class PageHeaderViewComponent : ViewComponent
+    {
+        public async Task<IViewComponentResult> InvokeAsync(string pageName)
+        {
+            await Task.Run(() =>
+            {
+
+            });
+            return View("PageHeader", new PageHeaderDto()
+            {
+                PageName = pageName
+            });
+        }
+    }
+}
