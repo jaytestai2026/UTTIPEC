@@ -30,5 +30,10 @@ namespace WebSite.Controllers
         {
             return View();
         }
+
+        public IActionResult Rohini()
+        {
+            return View();
+        }
     }
 }
